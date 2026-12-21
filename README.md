@@ -58,8 +58,8 @@ The host limit, scan interval and history of every edition are unchanged. Report
 |---|---|---|---|
 | See results in the CLI and web UI | ✅ | ✅ | ✅ |
 | Export a report as PDF or HTML | ✅ with "Free edition · hexwardlabs.com" in the header and footer of every page | ✅ no watermark | ✅ no watermark |
-| Export raw CSV or JSON | ✅ | ✅ | ✅ |
-| Scheduled reports (built-in scheduler, written to a folder or sent by e-mail) | ❌ | ✅ | ✅ |
+| Export raw data (JSON or NDJSON) | ✅ | ✅ | ✅ |
+| Scheduled reports (built-in scheduler, written to a folder) | ❌ | ✅ | ✅ |
 | Comparison reports (what changed between two runs) | ❌ | ✅ | ✅ |
 | White-label (your client's logo and company name, no Hexward branding) | ❌ | ❌ | ✅ |
 

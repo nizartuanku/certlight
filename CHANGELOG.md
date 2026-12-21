@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: the report table in the README no longer lists e-mail delivery or CSV export. CertLight writes scheduled reports to a folder and exports raw data as JSON or NDJSON, as the text below the table already said.
+
 ## 0.2.0 — 2026-12-21
 
 - **Reports: free edition now watermarked; scheduled and comparison reports in Pro; white-label in Team.** CertLight had no report before this release, so nothing that worked in 0.1.6 is taken away. The host limit, scan interval and history of every edition are unchanged.
