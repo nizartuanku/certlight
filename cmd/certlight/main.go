@@ -9,9 +9,7 @@ package main
 
 import (
 	"context"
-	"crypto/ed25519"
 	"database/sql"
-	"encoding/base64"
 	"flag"
 	"fmt"
 	"net/http"
@@ -23,7 +21,9 @@ import (
 	_ "github.com/mattn/go-sqlite3" // dev driver; release swaps to modernc.org/sqlite
 
 	"github.com/nizartuanku/certlight/certlight"
+	"github.com/nizartuanku/certlight/internal/reportkit"
 	"github.com/nizartuanku/certlight/notify"
+	"github.com/nizartuanku/certlight/report"
 	"github.com/nizartuanku/certlight/sched"
 	"github.com/nizartuanku/certlight/store"
 	"github.com/nizartuanku/certlight/web"
@@ -39,6 +39,9 @@ import (
 var issuerPublicKeyB64 = ""
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "report" {
+		os.Exit(reportMain(os.Args[2:], os.Stdout, os.Stderr))
+	}
 	listen := flag.String("listen", "127.0.0.1:8422", "dashboard listen address")
 	dbPath := flag.String("db", "certlight.db", "SQLite database path")
 	licFile := flag.String("license", "license.key", "license key file")
@@ -46,6 +49,8 @@ func main() {
 	slackURL := flag.String("slack-webhook", "", "Slack incoming-webhook URL (Pro/Team)")
 	tgToken := flag.String("telegram-token", "", "Telegram bot token (Pro/Team)")
 	tgChat := flag.String("telegram-chat", "", "Telegram chat id (Pro/Team)")
+	repCompany := flag.String("report-company", os.Getenv("CERTLIGHT_REPORT_COMPANY"), "white-label reports: company name shown in place of CertLight (Team)")
+	repLogo := flag.String("report-logo", os.Getenv("CERTLIGHT_REPORT_LOGO"), "white-label reports: PNG or JPEG logo file (Team)")
 	interval := flag.Duration("interval", 0, "scan interval override, e.g. 1h (Pro/Team)")
 	aiURL := flag.String("ai-assist-url", os.Getenv("CERTLIGHT_AI_ASSIST_URL"), "optional hexward-ai sidecar URL for AI-narrated explanations, e.g. http://127.0.0.1:8435 (off when empty)")
 	aiKeyFile := flag.String("ai-assist-key-file", os.Getenv("CERTLIGHT_AI_ASSIST_KEY_FILE"), "API key file for a dedicated AI host or your own OpenAI-compatible endpoint (Pro/Team)")
@@ -85,13 +90,22 @@ func main() {
 	}
 
 	// Dashboard (constructed first: activation gates the paid flags below).
-	var pub ed25519.PublicKey
-	if issuerPublicKeyB64 != "" {
-		if b, err := base64.StdEncoding.DecodeString(issuerPublicKeyB64); err == nil {
-			pub = ed25519.PublicKey(b)
-		}
+	server := web.NewServer(cw.Describe(), st, scheduler, issuerPub(), *licFile)
+	server.ReportScope = hostname()
+	schedFile := schedulePath(*dbPath)
+	server.ReportDir = func() string {
+		s, _, _ := reportkit.LoadSchedule(schedFile)
+		return s.Dir
 	}
-	server := web.NewServer(cw.Describe(), st, scheduler, pub, *licFile)
+	brand, brandErr := loadBranding(*repCompany, *repLogo)
+	if brandErr != nil {
+		fatal(brandErr.Error())
+	}
+	server.ReportBranding = brand
+	if !brand.Empty() && !reportkit.Allowed(server.ReportOptions().Edition, reportkit.FeatureWhiteLabel) {
+		// not fatal: reports still render, under the running edition's own header
+		fmt.Fprintln(os.Stderr, "certlight: "+reportkit.UpgradeLine(report.Slug, reportkit.FeatureWhiteLabel))
+	}
 	server.ExportMeta = hfs.Meta{Product: cw.Describe().ID, Version: cw.Describe().Version, Host: hostname()}
 	server.ExportEvidence = chf.evidenceMode()
 
@@ -147,6 +161,7 @@ func main() {
 	if err := scheduler.Start(ctx); err != nil {
 		fatal(err.Error())
 	}
+	go reportLoop(ctx, server, schedFile, time.Minute)
 
 	httpSrv := &http.Server{Addr: *listen, Handler: server.Handler()}
 	go func() {

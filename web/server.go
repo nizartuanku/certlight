@@ -20,6 +20,7 @@ import (
 
 	"github.com/nizartuanku/certlight/core"
 	"github.com/nizartuanku/certlight/hfsbridge"
+	"github.com/nizartuanku/certlight/internal/reportkit"
 	"github.com/nizartuanku/certlight/license"
 	"github.com/nizartuanku/certlight/sched"
 	"github.com/nizartuanku/certlight/store"
@@ -52,6 +53,13 @@ type Server struct {
 
 	mu         sync.RWMutex
 	activation license.Activation
+
+	// Reports. ReportScope is the subtitle (usually the host name),
+	// ReportBranding the Team white-label, ReportDir where stored runs live
+	// (nil or "" when no report has been scheduled).
+	ReportScope    string
+	ReportBranding reportkit.Branding
+	ReportDir      func() string
 
 	// AI, when set, enables the optional AI Assist "Explain this finding"
 	// button (see ai.go). nil = off, the default.
@@ -96,6 +104,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/scan", s.handleScanNow)
 	mux.HandleFunc("GET /api/license", s.handleGetLicense)
 	mux.HandleFunc("POST /api/license", s.handleSetLicense)
+	mux.HandleFunc("GET /api/report", s.handleReport)
+	mux.HandleFunc("GET /api/report/compare", s.handleReportCompare)
 
 	s.registerAI(mux)
 

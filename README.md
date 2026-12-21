@@ -52,6 +52,35 @@ Open `http://127.0.0.1:8422`, add your first host, and see results in seconds.
 | Multi-user | — | — | ✅ |
 | Support | Community | Email | Priority |
 
+The host limit, scan interval and history of every edition are unchanged. Reports follow the same table in every Hexward tool:
+
+| Reports | Free | Pro | Team |
+|---|---|---|---|
+| See results in the CLI and web UI | ✅ | ✅ | ✅ |
+| Export a report as PDF or HTML | ✅ with "Free edition · hexwardlabs.com" in the header and footer of every page | ✅ no watermark | ✅ no watermark |
+| Export raw CSV or JSON | ✅ | ✅ | ✅ |
+| Scheduled reports (built-in scheduler, written to a folder or sent by e-mail) | ❌ | ✅ | ✅ |
+| Comparison reports (what changed between two runs) | ❌ | ✅ | ✅ |
+| White-label (your client's logo and company name, no Hexward branding) | ❌ | ❌ | ✅ |
+
+## Reports
+
+The certificate report lists every monitored host, every finding that needs attention with what to do about it, and what was resolved in the last 30 days. Open it from the dashboard (**HTML report**, **PDF report**), fetch `GET /api/report?format=pdf`, or write it from a shell next to the running server:
+
+```sh
+./certlight report export -db certlight.db -out reports              # PDF; add -format html for HTML
+./certlight report schedule -every weekly -hour 7 -out reports      # Pro and Team
+./certlight report compare -out reports                             # Pro and Team
+```
+
+A Free report is complete. It carries "Free edition · hexwardlabs.com" in the header and footer of every page and nothing is cut from it. In the Free edition `report schedule` and `report compare` print one line with the upgrade link and exit; scanning, the dashboard and `report export` are not affected.
+
+`report schedule` writes the schedule next to the database (`certlight.db.report-schedule.json`), and a running `certlight` started with the same `-db` picks it up within a minute: daily, weekly on Monday or monthly on the 1st, at the hour you chose. Each run leaves the report and a JSON snapshot in the folder, and the last 12 runs are kept. `report compare` reads the two most recent snapshots and lists the hosts and findings that were added, removed or changed. `-off` turns the schedule off.
+
+White-label (Team): add `-report-company "Acme Networks" -report-logo logo.png` to `certlight` and to `certlight report export`. The report then shows that name and logo and no CertLight or Hexward branding.
+
+Scheduled reports are written to a folder. CertLight does not e-mail them. The findings as raw data are in `GET /api/findings` (JSON) and `GET /api/findings/export` (NDJSON) in every edition; there is no CSV export. The PDF uses the built-in Helvetica face, so text outside Latin-1 prints as `?` there, while the HTML report has no such limit.
+
 **Whop sells paid licences only.** Free: github.com/nizartuanku/certlight — this repository is the free edition, Apache-2.0, no time limit; nothing on Whop is free, so try it here first.
 
 Pro ($19/mo) and Team ($49/mo) licenses, each with a 14-day free trial:
