@@ -199,6 +199,7 @@ Environment equivalents: `CERTLIGHT_AI_ASSIST_URL`, `CERTLIGHT_AI_ASSIST_KEY_FIL
 - CertLight is not a full uptime monitor — it watches TLS, not response times or page content.
 - It does not renew certificates; it tells you before you need to.
 - It cannot monitor hosts unreachable from where it runs — for internal hosts, run it inside that network.
+- **A host it cannot reach looks like a clean host in this release.** When a scan fails (a timeout, a refused connection, a name that does not resolve), CertLight raises no finding and prints no error: the dashboard and the report show the host with 0 open findings, and the next attempt comes with the next scheduled scan. After adding a host, confirm that this machine can reach it, for example with `openssl s_client -connect <host>:443`.
 - Grading reflects good practice; it is not a compliance certification.
 
 ## Built by

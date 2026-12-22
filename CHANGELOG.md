@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Docs: the report table in the README no longer lists e-mail delivery or CSV export. CertLight writes scheduled reports to a folder and exports raw data as JSON or NDJSON, as the text below the table already said.
+- Docs: Honest limits in the README now says that a failed scan is not reported. A host that cannot be reached shows 0 open findings, in the dashboard and in the certificate report.
 
 ## 0.2.0 — 2026-12-21
 
