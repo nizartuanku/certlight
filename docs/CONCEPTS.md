@@ -41,7 +41,7 @@ Not a host discoverer either. CertLight checks what you register. Finding the se
 ## One thing we say up front about pricing
 The free edition gives you 10 hosts with all the same TLS checks.
 For most organisations, 10 hosts will never be the limit that binds — and we would rather say so than let you discover it after paying.
-What usually moves people to Pro is not the host count but where the warnings go. A dashboard you have to open yourself stops getting opened by the second week. A warning that lands in Slack or email keeps getting read.
+What usually moves people to Pro is not the host count but where the warnings go. A dashboard you have to open yourself stops getting opened by the second week. A warning that lands in Slack or Telegram keeps getting read.
 ## Try it yourself, and do not trust it until it matches
 ```
 curl -LO https://github.com/nizartuanku/certlight/releases/download/v0.2.0/certlight-free-0.2.0-linux-amd64.tar.gz

@@ -46,7 +46,7 @@ Open `http://127.0.0.1:8422`, add your first host, and see results in seconds.
 |---|---|---|---|
 | Monitored hosts | 10 | 100 | Unlimited |
 | Scan interval | 12h fixed | Custom + scan-now | Custom + scan-now |
-| Notifications | Webhook | + Email, Slack, Telegram | + PagerDuty, MS Teams |
+| Notifications | Webhook | + Slack, Telegram | + Slack, Telegram |
 | SIEM export (Wazuh, Splunk HEC, syslog JSON/CEF, NDJSON file) | ✓ | ✓ | ✓ |
 | History | 7 days | 1 year | Unlimited |
 | Multi-user | — | — | ✅ |
