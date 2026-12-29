@@ -52,6 +52,8 @@ Open `http://127.0.0.1:8422`, add your first host, and see results in seconds.
 | Multi-user | — | — | ✅ |
 | Support | Community | Email | Priority |
 
+**Multi-user is not built yet.** No current CertLight build, free or paid, has user accounts, roles or a login: the Team licence lifts the limits above, and whoever can reach the dashboard can use all of it. Keep it on localhost, or put a reverse proxy with authentication in front of it. Do not buy Team for multi-user today.
+
 The host limit, scan interval and history of every edition are unchanged. Reports follow the same table in every Hexward tool:
 
 | Reports | Free | Pro | Team |

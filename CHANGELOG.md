@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Docs: the README says plainly that multi-user, listed for Team in the edition table, is not in any current build.
 - Docs: Honest limits in the README now says that removing a host leaves its open findings behind, and how to clear them.
 - Docs: the edition table no longer lists email, PagerDuty and MS Teams notifications. No build has them. Webhook and the SIEM export are in every edition; Slack and Telegram are in Pro and Team.
 - Docs: the report table in the README no longer lists e-mail delivery or CSV export. CertLight writes scheduled reports to a folder and exports raw data as JSON or NDJSON, as the text below the table already said.
