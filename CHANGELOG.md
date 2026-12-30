@@ -2,11 +2,17 @@
 
 ## Unreleased
 
+## 0.2.1 — 2026-12-30
+
+- **Hosts that cannot be scanned no longer look clean.** When a scan failed (a timeout, a refused connection, a name that does not resolve), CertLight said nothing: the dashboard showed the host with 0 findings, exactly like one that was scanned and had none. Now the dashboard opens with the hosts that were not scanned and why, each row shows when it was last scanned, and "All clear" appears only when every host was scanned.
+- **A failed scan is tried again after 30 seconds**, then with growing pauses of up to 15 minutes, instead of at the next scheduled scan. The service log names the host and the reason.
+- `GET /api/targets` has new fields: `scan` (`ok`, `failed` or `pending`), `scan_error`, `last_success`, `last_attempt`, `next_try` and `failures`. `GET /api/summary` has `not_scanned` and `pending`. Existing fields are unchanged.
+- **The report names what was not scanned.** It has a "Not scanned" count and table, a warning at the top, and "not scanned" instead of "none" in the host table. This applies to exported, scheduled and comparison reports too.
+- The database gains one table, `scan_status`. Nothing needs to be migrated, and an older release ignores it.
 - Docs: the README says plainly that multi-user, listed for Team in the edition table, is not in any current build.
 - Docs: Honest limits in the README now says that removing a host leaves its open findings behind, and how to clear them.
 - Docs: the edition table no longer lists email, PagerDuty and MS Teams notifications. No build has them. Webhook and the SIEM export are in every edition; Slack and Telegram are in Pro and Team.
 - Docs: the report table in the README no longer lists e-mail delivery or CSV export. CertLight writes scheduled reports to a folder and exports raw data as JSON or NDJSON, as the text below the table already said.
-- Docs: Honest limits in the README now says that a failed scan is not reported. A host that cannot be reached shows 0 open findings, in the dashboard and in the certificate report.
 
 ## 0.2.0 — 2026-12-21
 
