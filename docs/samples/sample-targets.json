@@ -1,0 +1,37 @@
+[
+    {
+        "Raw": "expired.badssl.com",
+        "Canonical": "expired.badssl.com:443",
+        "scan": "ok",
+        "last_attempt": "2026-12-31T09:06:33.079138263+07:00",
+        "last_success": "2026-12-31T09:06:33.079138263+07:00"
+    },
+    {
+        "Raw": "incomplete-chain.badssl.com",
+        "Canonical": "incomplete-chain.badssl.com:443",
+        "scan": "ok",
+        "last_attempt": "2026-12-31T09:06:26.67299087+07:00",
+        "last_success": "2026-12-31T09:06:26.67299087+07:00"
+    },
+    {
+        "Raw": "self-signed.badssl.com",
+        "Canonical": "self-signed.badssl.com:443",
+        "scan": "ok",
+        "last_attempt": "2026-12-31T09:07:28.514355463+07:00",
+        "last_success": "2026-12-31T09:07:28.514355463+07:00"
+    },
+    {
+        "Raw": "tls-v1-1.badssl.com",
+        "Canonical": "tls-v1-1.badssl.com:443",
+        "scan": "ok",
+        "last_attempt": "2026-12-31T09:05:53.638638744+07:00",
+        "last_success": "2026-12-31T09:05:53.638638744+07:00"
+    },
+    {
+        "Raw": "wrong.host.badssl.com",
+        "Canonical": "wrong.host.badssl.com:443",
+        "scan": "ok",
+        "last_attempt": "2026-12-31T09:05:57.394533063+07:00",
+        "last_success": "2026-12-31T09:05:57.394533063+07:00"
+    }
+]

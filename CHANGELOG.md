@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Docs: `docs/samples/` is a new run of the 0.2.1 release, with the target list and the free edition's HTML report added. Three of the five test hosts refused the first connection, so the sample also shows how a host that cannot be scanned is reported and retried.
+
 ## 0.2.1 — 2026-12-30
 
 - **Hosts that cannot be scanned no longer look clean.** When a scan failed (a timeout, a refused connection, a name that does not resolve), CertLight said nothing: the dashboard showed the host with 0 findings, exactly like one that was scanned and had none. Now the dashboard opens with the hosts that were not scanned and why, each row shows when it was last scanned, and "All clear" appears only when every host was scanned.

@@ -9,5 +9,7 @@
     "open_total": 10,
     "targets": 5,
     "max_targets": 10,
+    "not_scanned": 0,
+    "pending": 0,
     "can_scan_now": false
 }

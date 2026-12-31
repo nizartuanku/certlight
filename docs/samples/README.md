@@ -2,12 +2,15 @@
 
 This is real CertLight output, not a mockup. Five public test hosts were
 registered on a lab instance of the free edition, scanned for real, and the
-findings exported exactly as the API returned them — nothing in
-[`sample-findings.json`](sample-findings.json) or
-[`sample-summary.json`](sample-summary.json) was hand-edited.
+findings exported exactly as the API returned them. Nothing in
+[`sample-findings.json`](sample-findings.json),
+[`sample-targets.json`](sample-targets.json),
+[`sample-summary.json`](sample-summary.json) or
+[`sample-report.html`](sample-report.html) was hand-edited (the JSON files are
+only re-indented).
 
-**Source:** a lab instance of CertLight 0.1.3, free edition, with AI Assist
-turned off so this sample shows the evidence engine on its own, not a model's
+**Source:** the public release archive of CertLight 0.2.1, free edition, run
+on a lab host on 31 December 2026 with AI Assist turned off so this sample shows the evidence engine on its own, not a model's
 narration. The five targets are [badssl.com](https://badssl.com)'s public
 test subdomains — a site built and maintained specifically so TLS tools have
 real, reproducible certificates to check against. No customer host or
@@ -25,6 +28,20 @@ deployment is reproduced here.
 
 Free tier allows 10 hosts — this sample uses 5 of them, confirmed by
 `GET /api/summary` in `sample-summary.json`.
+
+## Three hosts did not answer the first time
+
+This was not planned, and it is worth seeing. On the first scan, two of the
+five hosts answered and three reset the connection. CertLight did not show those
+three as clean: the summary counted them as `not_scanned: 3`, `GET /api/targets`
+gave `"scan": "failed"` with the reason, and the log named each host and the
+time of the next try. It tried again after 30 seconds. Two hosts then answered;
+the third reset the connection once more and answered on the third try, a minute
+later.
+
+The files here were exported after that, so every host reads `"scan": "ok"` in
+`sample-targets.json`. Releases before 0.2.1 would have listed the three hosts
+with 0 findings until the next scheduled scan.
 
 ## What CertLight found
 
@@ -58,6 +75,10 @@ Every finding carries the certificate fields CertLight actually parsed —
 issuer, subject, serial, validity window, and (for the hostname mismatch) the
 SAN list it checked against the requested name. Nothing is summarized away;
 see `evidence` in `sample-findings.json`.
+
+`sample-report.html` is the certificate report of the free edition for the same
+run, as `GET /api/report?format=html` returns it. Download it and open it in a
+browser. The line "Free edition · hexwardlabs.com" is part of every free report.
 
 This sample does not show `tls.weak_key`, `tls.weak_cipher`, `tls.legacy_signature`,
 or staged expiry-countdown severities (30/14/7/1 days) — badssl.com's current
