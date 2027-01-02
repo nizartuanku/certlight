@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Docs: the README says plainly that history is the same in every edition. No current build deletes old findings; the per-edition history limits in the edition table were never built.
 - Docs: `docs/samples/` is a new run of the 0.2.1 release, with the target list and the free edition's HTML report added. Three of the five test hosts refused the first connection, so the sample also shows how a host that cannot be scanned is reported and retried.
 
 ## 0.2.1 — 2026-12-30

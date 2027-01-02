@@ -48,13 +48,14 @@ Open `http://127.0.0.1:8422`, add your first host, and see results in seconds.
 | Scan interval | 12h fixed | Custom + scan-now | Custom + scan-now |
 | Notifications | Webhook | + Slack, Telegram | + Slack, Telegram |
 | SIEM export (Wazuh, Splunk HEC, syslog JSON/CEF, NDJSON file) | ✓ | ✓ | ✓ |
-| History | 7 days | 1 year | Unlimited |
 | Multi-user | — | — | ✅ |
 | Support | Community | Email | Priority |
 
 **Multi-user is not built yet.** No current CertLight build, free or paid, has user accounts, roles or a login: the Team licence lifts the limits above, and whoever can reach the dashboard can use all of it. Keep it on localhost, or put a reverse proxy with authentication in front of it. Do not buy Team for multi-user today.
 
-The host limit, scan interval and history of every edition are unchanged. Reports follow the same table in every Hexward tool:
+**History is the same in every edition.** No current CertLight build, free or paid, deletes old findings: resolved findings stay in the local database. Earlier versions of this table listed 7 days for Free, one year for Pro and unlimited history for Team; those limits were never built. Do not buy Pro or Team for longer history.
+
+The host limit and scan interval of every edition are unchanged. Reports follow the same table in every Hexward tool:
 
 | Reports | Free | Pro | Team |
 |---|---|---|---|
